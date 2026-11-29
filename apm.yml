@@ -1,0 +1,27 @@
+name: renzo-ramos-portafolio
+version: 1.0.0
+description: APM project for Renzo Ramos Portafolio
+targets:
+- claude
+- opencode
+- codex
+dependencies:
+  apm:
+  - obra/superpowers/skills/brainstorming#main
+  - obra/superpowers/skills/writing-plans#main
+  - obra/superpowers/skills/systematic-debugging#main
+  mcp:
+  - name: serena
+    registry: false
+    transport: stdio
+    command: uvx
+    args:
+    - --from
+    - git+https://github.com/oraios/serena
+    - serena
+    - start-mcp-server
+    - --context
+    - ide
+includes: auto
+scripts:
+  index-codebase: "codebase-memory-mcp cli --progress index_repository '{\"repo_path\": \".\"}'"

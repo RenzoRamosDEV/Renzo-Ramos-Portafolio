@@ -37,5 +37,8 @@
       "/home/renzo-ramos/Workspace/Renzo/portafololio-renzo/.claude",
       "/home/renzo-ramos/Workspace/Renzo/portafololio-renzo"
     ]
-  }
+  },
+  "disabledMcpjsonServers": [
+    "serena"
+  ]
 }

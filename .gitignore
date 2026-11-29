@@ -32,5 +32,6 @@ __pycache__/
 
 dist-server
 
-# Versiones WebP generadas por scripts/images.mjs (npm run images)
-public/opt/
+# APM dependencies
+apm_modules/
+.apm-local/

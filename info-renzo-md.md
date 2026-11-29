@@ -1,4 +1,4 @@
-# Renzo Ramos — Junior AI Engineer · Full Stack Developer
+# Renzo Ramos — Full Stack Developer · IA Developer
 
 **Ubicación:** Madrid, España
 **Email:** renzoramosivan@gmail.com
@@ -22,27 +22,14 @@ Especializado en **Java y Spring Boot** para construir APIs mantenibles, pensada
 
 ## Experiencia
 
-### Junior AI Engineer · AI & Data — Tuio
-**Jun 2026 – Presente · Madrid, España**
+### Fullstack Developer — SEIDOR
+**Sep 2025 – Presente · Madrid, España**
 
-- Desarrollo de soluciones de IA utilizando **Python, LiteLLM, LangChain y LangGraph**.
-- Implementación de agentes inteligentes y automatizaciones con **Temporal.io**.
-- Desarrollo asistido por IA mediante **Claude Code, OpenCode y Spec-Driven Development (SDD)**.
-- Diseño e implementación de soluciones basadas en Machine Learning e IA generativa para optimizar procesos de negocio.
-- Desarrollo y mantenimiento de APIs, **MCPs** y herramientas (tools) para agentes inteligentes y otros sistemas.
-- Automatización de procesos internos mediante modelos predictivos y generación de contenido con IA.
-- Colaboración con los equipos de Producto, Growth, IA y Data Science.
-- Documentación, testing y mejora continua del código para garantizar su calidad y mantenibilidad.
-- Investigación y evaluación de nuevas herramientas y tecnologías de IA.
-
-### Junior Full Stack Developer — SEIDOR
-**Sep 2025 – Jun 2026 · Madrid, España**
-
-- Desarrollo de componentes reutilizables y extensibles en **Adobe Experience Manager (AEM)**.
-- Implementación de modales y funcionalidades backend utilizando **Java**.
-- Gestión e integración de contenido multimedia mediante **AEM Assets (DAM)**.
-- Resolución de incidencias backend y optimización de funcionalidades existentes.
-- Elaboración de documentación técnica para facilitar el mantenimiento y la evolución de los proyectos.
+- Desarrollo de componentes reutilizables en **Adobe Experience Manager (AEM)**.
+- Creación de modales en **Java** para gestión dinámica de contenido.
+- Administración y organización de activos digitales en el **DAM** de AEM.
+- Resolución de incidencias técnicas y bugs del sistema.
+- Elaboración de documentación técnica del proyecto.
 
 ---
 
@@ -62,9 +49,8 @@ Plataforma de compra y gestión de entradas para eventos. Implementé **cuatro m
 
 **Tecnologías:** Java · Spring Boot · Spring Data JPA · Spring Web · Spring Validation · MySQL · Lombok · MapStruct · SpringDoc OpenAPI · Maven · Docker · Docker Compose · React · Bootstrap
 
-- Repositorio: https://github.com/RenzoRamosDEV/Booqui-TFG
-- Demo: https://renzoramosdev.github.io/Booqui-TFG/
-- Documentación: https://docs.portafolio-renzoramos.com/booqi/
+- Repositorio: https://github.com/RenzoRamosDEV/Booqui-Sistema-Gestion-Reservas-Eventos
+- Demo: https://renzoramosdev.github.io/Booqui-Sistema-Gestion-Reservas-Eventos/
 
 ---
 
@@ -100,44 +86,26 @@ Pokédex interactiva con estética retro inspirada en la Game Boy original (DMG-
 
 **Tecnologías:** Scala · Play Framework · PokéAPI · CSS
 
-- Repositorio: https://github.com/RenzoRamosDEV/Pokedex-Retro
-- Demo: https://renzoramosdev.github.io/Pokedex-Retro/index.html
+- Repositorio: https://github.com/RenzoRamosDEV/Api-Pokemon-Scala-Web
 
 ---
 
 ## Formación
 
-### FP Superior — Desarrollo de Aplicaciones Multiplataforma (DAM)
+### FP Superior — Desarrollo de Aplicaciones Multiplataforma
 **CESUR · Plaza Elíptica, Madrid · Sep 2024 – Jun 2026**
 
-- Desarrollo de aplicaciones backend y frontend con Java, JavaScript, HTML5 y CSS3.
-- Diseño e implementación de APIs REST y servicios backend con Spring Boot.
-- Diseño y gestión de bases de datos relacionales con MySQL y SQL.
-- Desarrollo de aplicaciones multiplataforma y de escritorio.
-- Gestión de dependencias y construcción de proyectos con Maven.
-- Aplicación de programación orientada a objetos (POO), principios SOLID y buenas prácticas de desarrollo.
-- Control de versiones con Git y GitHub, testing y depuración de código.
+Ciclo formativo de grado superior en Desarrollo de Aplicaciones Multiplataforma, con enfoque en programación orientada a objetos, bases de datos, desarrollo web y sistemas.
 
 ### Bootcamp 42 Madrid
 **Fundación Telefónica · Jul 2025 – Ago 2025**
 
-- Desarrollo de programas en C con enfoque en eficiencia, gestión de memoria y programación de bajo nivel.
-- Trabajo en entornos Linux, uso de terminal y automatización mediante Shell Scripting.
-- Implementación de algoritmos, estructuras de datos y optimización de soluciones.
-- Uso de Git, Makefiles y herramientas de compilación para la gestión de proyectos.
-- Resolución de problemas mediante debugging y análisis del código.
-- Metodología de aprendizaje peer-to-peer, con revisiones de código y trabajo colaborativo.
+Bootcamp intensivo de programación en C, administración de sistemas Linux y scripting de shell mediante metodología peer-to-peer y aprendizaje basado en proyectos.
 
 ### Diseño Gráfico
 **Instituto San Ignacio de Loyola · Lima, Perú · 2021 – 2022**
 
-- Diseño de recursos gráficos y elementos visuales con Adobe Illustrator.
-- Edición, retoque y optimización de imágenes con Adobe Photoshop.
-- Maquetación de documentos, publicaciones y materiales editoriales con Adobe InDesign.
-- Creación de identidades visuales, composiciones gráficas y recursos reutilizables.
-- Aplicación de principios de composición, tipografía, teoría del color y jerarquía visual.
-- Preparación de archivos para impresión y publicación digital.
-- Adaptación de diseños a diferentes formatos y necesidades de comunicación visual.
+Formación en diseño gráfico: composición, tipografía, color y herramientas de diseño digital.
 
 ---
 

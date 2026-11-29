@@ -22,9 +22,8 @@ afecte a las demás.
 - Frontend: React · React Router · Vite · Bootstrap · Axios · PDF Lib
 - DevOps: Docker · Docker Compose
 
-- 📦 Repositorio: https://github.com/RenzoRamosDEV/Booqui-TFG
-- 🌐 Demo: https://renzoramosdev.github.io/Booqui-TFG/
-- 📖 Documentación: https://docs.portafolio-renzoramos.com/booqi/
+- 📦 Repositorio: https://github.com/RenzoRamosDEV/Booqui-Sistema-Gestion-Reservas-Eventos
+- 🌐 Demo: https://renzoramosdev.github.io/Booqui-Sistema-Gestion-Reservas-Eventos/
 
 ## 02 · Redactor IA — Reformulación de Textos con IA
 *Desarrollador único · Full Stack Developer*
@@ -65,5 +64,4 @@ Protocol (MCP)**, un protocolo emergente que conecta modelos de lenguaje con her
 - Servidor MCP: Python · MCP (Model Context Protocol) · Requests
 - Agente ReAct / Chatbot: Python · OpenAI SDK · FastAPI · Uvicorn · MCP · python-dotenv
 
-- 📦 Repositorio: https://github.com/RenzoRamosDEV/Pokedex-Retro
-- 🌐 Demo: https://renzoramosdev.github.io/Pokedex-Retro/index.html
+- 📦 Repositorio: https://github.com/RenzoRamosDEV/Api-Pokemon-Scala-Web

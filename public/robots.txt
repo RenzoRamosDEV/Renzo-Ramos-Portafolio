@@ -1,8 +1,6 @@
 # Portfolio de Renzo Ramos — sitio público, indexación permitida
 User-agent: *
 Allow: /
-# Mapas de código fuente (no se generan, pero no deben indexarse si aparecieran)
-Disallow: /assets/*.map
 
 # Bots de IA — acceso explícitamente permitido (visibilidad en asistentes/LLMs)
 User-agent: GPTBot
@@ -14,10 +12,6 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 User-agent: Claude-Web
-Allow: /
-User-agent: Claude-SearchBot
-Allow: /
-User-agent: Claude-User
 Allow: /
 User-agent: anthropic-ai
 Allow: /
@@ -48,8 +42,7 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
-# Recursos para asistentes de IA (estándar llmstxt.org)
-# Resumen: https://portafolio-renzoramos.com/llms.txt
-# Contenido completo en Markdown: https://portafolio-renzoramos.com/llms-full.txt
+# Recurso optimizado para LLMs
+# llms.txt: https://portafolio-renzoramos.com/llms.txt
 
 Sitemap: https://portafolio-renzoramos.com/sitemap.xml

@@ -1,107 +1,283 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Primary Meta Tags -->
-  <title>Renzo Ramos - Portafolio | Junior AI Engineer en Madrid</title>
-  <meta name="description" content="Portafolio de Renzo Ramos, Junior AI Engineer y desarrollador de software en Madrid: agentes de IA con Python y LangChain y APIs con Java. Mira mis proyectos.">
-  <meta name="keywords" content="Renzo Ramos, Renzo Ramos de los Ríos, Junior AI Engineer Madrid, ingeniero de inteligencia artificial, desarrollador de software Madrid, desarrollador full stack junior, agentes de IA, Python, LangChain, LangGraph, MCP, Java, Spring Boot, Técnico Superior DAM">
+  <title>Renzo Ramos — Técnico Superior DAM & Junior AI Engineer</title>
+  <meta name="title" content="Renzo Ramos — Técnico Superior DAM & Junior AI Engineer">
+  <meta name="description" content="Portafolio de Renzo Ramos, Técnico Superior en DAM y Junior AI Engineer. Construyo soluciones de IA con Python, LangChain y LangGraph, y APIs con Java y Spring Boot.">
+  <meta name="keywords" content="Renzo Ramos, Renzo Iván Ramos, Renzo Ramos de los Ríos, Renzo Iván Ramos de los Ríos, Técnico Superior DAM, Desarrollo de Aplicaciones Multiplataforma, Junior AI Engineer, AI Engineer, Ingeniero de IA, IA generativa, Machine Learning, Python, LangChain, LangGraph, MCP, desarrollador de software, desarrollador Full Stack, Java, Spring Boot, React, API REST, portafolio, programador, software">
   <meta name="author" content="Renzo Ramos">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="application-name" content="Renzo Ramos Portafolio">
-  <meta name="geo.region" content="ES-MD">
-  <meta name="geo.placename" content="Madrid">
 
   <link rel="canonical" href="https://portafolio-renzoramos.com/">
 
-  <!-- Imagen principal (LCP): la foto de la portada se pide antes que el resto -->
-  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
-        imagesrcset="opt/media/renzo-ramos-desarrollador-ia-madrid-portada-480.webp 480w, opt/media/renzo-ramos-desarrollador-ia-madrid-portada-931.webp 931w"
-        imagesizes="(max-width: 640px) 460px, 630px">
-
-  <!-- Fuentes autoalojadas (src/styles/base/fonts.css): se precargan las que se ven nada más abrir -->
-  <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Idiomas -->
+  <link rel="alternate" hreflang="es" href="https://portafolio-renzoramos.com/">
+  <link rel="alternate" hreflang="en" href="https://portafolio-renzoramos.com/">
+  <link rel="alternate" hreflang="x-default" href="https://portafolio-renzoramos.com/">
 
   <!-- Favicons & PWA -->
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
   <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
-  <meta property="og:type" content="profile">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://portafolio-renzoramos.com/">
-  <meta property="og:title" content="Renzo Ramos - Portafolio | Junior AI Engineer en Madrid">
-  <meta property="og:description" content="Renzo Ramos, Junior AI Engineer y desarrollador de software en Madrid. Proyectos con agentes de IA, MCP, Python, LangChain, Java y Spring Boot.">
-  <meta property="og:image" content="https://portafolio-renzoramos.com/img/og/renzo-ramos-junior-ai-engineer-madrid-portafolio.jpg">
+  <meta property="og:title" content="Renzo Ramos — Técnico Superior DAM & Junior AI Engineer">
+  <meta property="og:description" content="Técnico Superior en DAM y Junior AI Engineer. Soluciones de IA con Python, LangChain, LangGraph y MCP, además de APIs mantenibles con Java y Spring Boot.">
+  <meta property="og:image" content="https://portafolio-renzoramos.com/og-image.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Portada del portafolio de Renzo Ramos, Junior AI Engineer y desarrollador de software en Madrid">
+  <meta property="og:image:alt" content="Renzo Ramos — Técnico Superior DAM & Junior AI Engineer">
   <meta property="og:site_name" content="Renzo Ramos Portafolio">
   <meta property="og:locale" content="es_ES">
-  <meta property="profile:first_name" content="Renzo">
-  <meta property="profile:last_name" content="Ramos">
+  <meta property="og:locale:alternate" content="en_US">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Renzo Ramos - Portafolio | Junior AI Engineer en Madrid">
-  <meta name="twitter:description" content="Renzo Ramos, Junior AI Engineer y desarrollador de software en Madrid. Proyectos con agentes de IA, MCP, Python, LangChain, Java y Spring Boot.">
-  <meta name="twitter:image" content="https://portafolio-renzoramos.com/img/og/renzo-ramos-junior-ai-engineer-madrid-portafolio.jpg">
-  <meta name="twitter:image:alt" content="Portada del portafolio de Renzo Ramos, Junior AI Engineer y desarrollador de software en Madrid">
-
-  <!-- Autoría e identidad (perfiles del mismo autor) -->
-  <link rel="author" href="https://portafolio-renzoramos.com/personal.html">
-  <link rel="me" href="https://github.com/RenzoRamosDEV">
-  <link rel="me" href="https://www.linkedin.com/in/renzoinv04/">
+  <meta name="twitter:title" content="Renzo Ramos — Técnico Superior DAM & Junior AI Engineer">
+  <meta name="twitter:description" content="Técnico Superior en DAM y Junior AI Engineer. Soluciones de IA con Python, LangChain, LangGraph y MCP, además de APIs mantenibles con Java y Spring Boot.">
+  <meta name="twitter:image" content="https://portafolio-renzoramos.com/og-image.jpg">
+  <meta name="twitter:image:alt" content="Renzo Ramos — Técnico Superior DAM & Junior AI Engineer">
 
   <!-- IA / LLM discovery -->
   <link rel="llms" type="text/markdown" href="https://portafolio-renzoramos.com/llms.txt">
-  <link rel="alternate" type="text/markdown" title="Contenido completo para asistentes de IA" href="https://portafolio-renzoramos.com/llms-full.txt">
+  <link rel="author" href="/humans.txt">
 
-  <!-- Datos estructurados (JSON-LD): los genera el build a partir de src/data/ (vite/structured-data.js) -->
-  <!-- prerender:jsonld -->
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://portafolio-renzoramos.com/#renzo",
+        "name": "Renzo Ramos",
+        "alternateName": [
+          "Renzo Iván Ramos de los Ríos",
+          "Renzo Ramos de los Ríos",
+          "Renzo Iván Ramos",
+          "Renzo Iván"
+        ],
+        "url": "https://portafolio-renzoramos.com/",
+        "image": [
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://portafolio-renzoramos.com/img/renzo-ramos.jpg",
+            "url": "https://portafolio-renzoramos.com/renzo-ramos.html",
+            "width": 1087,
+            "height": 1221
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://portafolio-renzoramos.com/img/renzo-ramos-linkedin.jpg",
+            "url": "https://portafolio-renzoramos.com/renzo-ramos-linkedin.html",
+            "width": 957,
+            "height": 1049
+          },
+          {
+            "@type": "ImageObject",
+            "contentUrl": "https://portafolio-renzoramos.com/img/renzo-ramos-desarrollador-de-software.jpg",
+            "url": "https://portafolio-renzoramos.com/renzo-ramos-desarrollador-de-software.html",
+            "width": 1055,
+            "height": 1055
+          }
+        ],
+        "jobTitle": ["Técnico Superior en DAM", "Junior AI Engineer"],
+        "description": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM) y Junior AI Engineer. Construyo soluciones de IA con Python, LangChain, LangGraph y MCP, además de APIs mantenibles con Java y Spring Boot.",
+        "email": "renzoramosivan@gmail.com",
+        "telephone": "+34623971177",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Madrid",
+          "addressCountry": "ES"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Tuio"
+        },
+        "alumniOf": [
+          {
+            "@type": "EducationalOrganization",
+            "name": "CESUR Madrid"
+          },
+          {
+            "@type": "EducationalOrganization",
+            "name": "42 Madrid · Fundación Telefónica"
+          },
+          {
+            "@type": "EducationalOrganization",
+            "name": "Instituto San Ignacio de Loyola"
+          }
+        ],
+        "knowsLanguage": ["es", "en"],
+        "knowsAbout": [
+          "Java",
+          "Python",
+          "Scala",
+          "TypeScript",
+          "JavaScript",
+          "Kotlin",
+          "HTML",
+          "CSS",
+          "Spring Boot",
+          "Spring Modulith",
+          "Play Framework",
+          "FastAPI",
+          "Node.js",
+          "Express",
+          "React",
+          "Vite",
+          "TailwindCSS",
+          "i18next",
+          "MySQL",
+          "Docker",
+          "API REST",
+          "Microservicios",
+          "Clean Architecture",
+          "SOLID",
+          "TDD",
+          "Mockito",
+          "Testcontainers",
+          "Git",
+          "Inteligencia Artificial",
+          "IA Generativa",
+          "Machine Learning",
+          "LangChain",
+          "LangGraph",
+          "LiteLLM",
+          "Temporal.io",
+          "OpenAI",
+          "Agentes ReAct",
+          "Model Context Protocol (MCP)",
+          "Prompt Engineering",
+          "Spec-Driven Development"
+        ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Professional Artificial Intelligence",
+            "credentialCategory": "certificate",
+            "recognizedBy": { "@type": "Organization", "name": "Google" }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Essential Spring Boot",
+            "credentialCategory": "certificate",
+            "recognizedBy": { "@type": "Organization", "name": "LinkedIn Learning" }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "AI-Assisted Development",
+            "credentialCategory": "certificate",
+            "recognizedBy": { "@type": "Organization", "name": "Big School" }
+          }
+        ],
+        "sameAs": [
+          "https://github.com/RenzoRamosDEV",
+          "https://www.linkedin.com/in/renzoinv04"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://portafolio-renzoramos.com/#website",
+        "url": "https://portafolio-renzoramos.com/",
+        "name": "Renzo Ramos Portafolio",
+        "alternateName": "Renzo Ramos",
+        "inLanguage": ["es", "en"],
+        "author": {
+          "@id": "https://portafolio-renzoramos.com/#renzo"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://portafolio-renzoramos.com/#organization",
+        "name": "Renzo Ramos",
+        "alternateName": "Renzo Ramos — Técnico Superior DAM & Junior AI Engineer",
+        "url": "https://portafolio-renzoramos.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://portafolio-renzoramos.com/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "founder": {
+          "@id": "https://portafolio-renzoramos.com/#renzo"
+        },
+        "sameAs": [
+          "https://github.com/RenzoRamosDEV",
+          "https://www.linkedin.com/in/renzoinv04"
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://portafolio-renzoramos.com/#project-booqui",
+        "name": "Booqi — Sistema de Gestión de Reservas de Eventos",
+        "description": "Plataforma web para descubrir eventos, comprar entradas y gestionar reservas, con arquitectura de microservicios y panel de administración.",
+        "image": "https://portafolio-renzoramos.com/img/projects/booqui.jpg",
+        "codeRepository": "https://github.com/RenzoRamosDEV/Booqui-Sistema-Gestion-Reservas-Eventos",
+        "programmingLanguage": ["Java", "React"],
+        "author": { "@id": "https://portafolio-renzoramos.com/#renzo" },
+        "url": "https://portafolio-renzoramos.com/#proyectos"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://portafolio-renzoramos.com/#project-redactor-ia",
+        "name": "Redactor IA — Reformulación de Textos con IA",
+        "description": "Herramienta web que mejora o reformula textos con IA: control de tono, intensidad y longitud en segundos.",
+        "image": "https://portafolio-renzoramos.com/img/projects/redactor-ia.jpg",
+        "codeRepository": "https://github.com/RenzoRamosDEV/Redactor-IA",
+        "programmingLanguage": ["TypeScript", "React", "Node.js"],
+        "author": { "@id": "https://portafolio-renzoramos.com/#renzo" },
+        "url": "https://portafolio-renzoramos.com/#proyectos"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://portafolio-renzoramos.com/#project-pokedex",
+        "name": "Pokédex Retro + Chatbot ReAct (MCP)",
+        "description": "Pokédex retro con chatbot de IA que razona (ReAct) sobre los datos en tiempo real vía Model Context Protocol (MCP).",
+        "image": "https://portafolio-renzoramos.com/img/projects/pokedex.jpg",
+        "codeRepository": "https://github.com/RenzoRamosDEV/Api-Pokemon-Scala-Web",
+        "programmingLanguage": ["Scala", "Python"],
+        "author": { "@id": "https://portafolio-renzoramos.com/#renzo" },
+        "url": "https://portafolio-renzoramos.com/#proyectos"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://portafolio-renzoramos.com/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://portafolio-renzoramos.com/"
+          }
+        ]
+      },
+      {
+        "@type": "ProfilePage",
+        "url": "https://portafolio-renzoramos.com/",
+        "breadcrumb": {
+          "@id": "https://portafolio-renzoramos.com/#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://portafolio-renzoramos.com/#renzo"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-<a class="skip-link" href="#contenido">Saltar al contenido</a>
-
-<main id="contenido" tabindex="-1">
-
-<div data-mount="hero"></div>
-
-<div data-mount="projects"></div>
-
-<div data-mount="bar-renzo"></div>
-
-<div data-mount="experience"></div>
-
-<div data-mount="bar-ivan"></div>
-
-<div data-mount="education"></div>
-
-<!-- Paso de educación (claro) a certificados (oscuro) con una trama de puntos que crece -->
-<canvas class="halftone" id="halftone" aria-hidden="true"></canvas>
-
-<div data-mount="certificates"></div>
-
-
-<div data-mount="bar-ramos"></div>
-
-<div data-mount="contact"></div>
-
-</main>
-
-<div data-mount="footer"></div>
-
-<div data-mount="cert-viewer"></div>
-
-
-<script type="module" src="/src/main.js"></script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

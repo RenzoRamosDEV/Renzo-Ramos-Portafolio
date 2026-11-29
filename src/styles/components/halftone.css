@@ -1,4 +1,0 @@
-.halftone {
-  display: block; width: 100%; height: 140px;
-  background: linear-gradient(var(--surface-light) 0%, var(--surface-light) 15%, #8a8a8a 75%, var(--surface-dark) 100%);
-}
