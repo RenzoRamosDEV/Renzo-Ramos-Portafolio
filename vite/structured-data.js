@@ -70,9 +70,9 @@ function person() {
     ],
     sameAs: [GITHUB_URL, LINKEDIN_URL],
     image: [
+      image('img/renzo-ramos-ingeniero-de-software.jpg', 1068, 1200, 'Renzo Ramos, ingeniero de software y Técnico Superior DAM', { url: `${SITE}/renzo-ramos-ingeniero-de-software.html` }),
       image('media/renzo-ramos-desarrollador-ia-madrid-portada.png', 931, 1302, 'Renzo Ramos, Junior AI Engineer en Madrid, con máscara blanca y sudadera negra', { '@id': ID.photo, name: 'Renzo Ramos, Junior AI Engineer y desarrollador de software en Madrid' }),
       image('img/renzo-ramos-ingeniero-inteligencia-artificial-madrid.jpg', 1200, 1200, 'Renzo Ramos, ingeniero de inteligencia artificial en Madrid', { url: `${SITE}/renzo-ramos-ingeniero-inteligencia-artificial-madrid.html` }),
-      image('img/renzo-ramos-ingeniero-de-software.jpg', 1068, 1200, 'Renzo Ramos, ingeniero de software y Técnico Superior DAM', { url: `${SITE}/renzo-ramos-ingeniero-de-software.html` }),
       image('img/renzo-ramos-junior-ai-engineer-madrid.jpg', 957, 1049, 'Renzo Ramos, Junior AI Engineer en su escritorio de Madrid', { url: `${SITE}/renzo-ramos-junior-ai-engineer-madrid.html` }),
     ],
   };
