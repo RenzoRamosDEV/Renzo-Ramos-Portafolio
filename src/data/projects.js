@@ -11,13 +11,14 @@ export const projects = [
     "languages": ["Rust", "TypeScript"],
     "sub": "PANEL DE COSTE Y ACTIVIDAD DE AGENTES DE IA",
     "images": [
-      { "src": "img/projects/agentboard/agentboard-resumen-coste-agentes-ia.jpg", "alt": "Resumen de AgentBoard con el coste, las sesiones y el gasto diario por agente" },
-      { "src": "img/projects/agentboard/agentboard-coste-por-agente.jpg", "alt": "AgentBoard con el coste y las llamadas de cada agente: Claude Code, Codex y OpenCode" },
-      { "src": "img/projects/agentboard/agentboard-coste-por-proyecto.jpg", "alt": "Tabla de AgentBoard con el coste y las sesiones de cada proyecto de código" },
-      { "src": "img/projects/agentboard/agentboard-proyectos-y-sesiones.jpg", "alt": "Lista de proyectos en AgentBoard con sus agentes, ramas, tiempo activo y coste" },
-      { "src": "img/projects/agentboard/agentboard-servidores-mcp.jpg", "alt": "AgentBoard mostrando las llamadas y los errores de cada servidor MCP" },
-      { "src": "img/projects/agentboard/agentboard-tipos-de-agente.jpg", "alt": "Coste y uso por tipo de agente y subagente en el panel de AgentBoard" },
-      { "src": "img/projects/agentboard/agentboard-precios-y-presupuestos.jpg", "alt": "Precios por modelo y presupuestos mensuales configurables en AgentBoard" }
+      { "src": "img/projects/agentboard/agentboard-resumen-coste-agentes-ia.jpg", "alt": "Resumen de AgentBoard con el coste, las sesiones, el gasto diario por agente y la actividad de hoy en directo" },
+      { "src": "img/projects/agentboard/agentboard-gasto-por-dia.jpg", "alt": "Gasto por día en AgentBoard con las cifras del periodo, la tabla diaria y el gráfico de coste" },
+      { "src": "img/projects/agentboard/agentboard-coste-por-agente.jpg", "alt": "AgentBoard con el coste, las llamadas, las sesiones y el cache hit de cada agente" },
+      { "src": "img/projects/agentboard/agentboard-coste-por-proyecto.jpg", "alt": "Tabla de AgentBoard con el coste, las sesiones y el overhead de contexto de cada proyecto" },
+      { "src": "img/projects/agentboard/agentboard-coste-por-modelo.jpg", "alt": "Coste, llamadas, cache hit y 1-shot por modelo en AgentBoard" },
+      { "src": "img/projects/agentboard/agentboard-proyectos-y-sesiones.jpg", "alt": "Lista de proyectos en AgentBoard con sus agentes, ramas, sesiones, tiempo activo y coste" },
+      { "src": "img/projects/agentboard/agentboard-herramientas.jpg", "alt": "Herramientas en AgentBoard con las llamadas, los errores y el porcentaje de error de cada una" },
+      { "src": "img/projects/agentboard/agentboard-precios-y-presupuestos.jpg", "alt": "Precios por modelo agrupados por marca y presupuestos mensual, diario y por proyecto en AgentBoard" }
     ],
     "desc": "App de escritorio que reúne qué hacen Claude Code, Codex, Copilot, Cursor, Gemini y OpenCode, y cuánto cuestan, leyendo sus logs en local. Nada sale del ordenador.",
     "details": "Aplicación de escritorio que reúne qué hacen Claude Code, Codex, Copilot, Cursor, Gemini y OpenCode, y cuánto cuestan, leyendo los logs que ya tienen en el ordenador (local, privado y de solo lectura). Muestra coste, tokens, sesiones, actividad, herramientas, modelos y proyectos, con presupuestos y avisos. Tauri 2 + Rust, caché SQLite, interfaz React + TypeScript + Vite y servidor MCP con 20 herramientas.",
