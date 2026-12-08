@@ -2,12 +2,12 @@
 .footer { position: relative; overflow: hidden; background: #000; color: #9a9a9a; padding: 22px 42px 0; }
 .footer .top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; }
 .footer .top img.logo { height: 34px; width: auto; }
-.footer nav { display: flex; gap: 28px; flex-wrap: wrap; }
-.footer nav a { font-family: "Bebas Neue", sans-serif; font-size: 17px; color: #cfcfcf; text-decoration: none; transition: color .2s; }
-.footer nav a:hover { color: var(--accent); }
+.footer .top nav { display: flex; gap: 28px; flex-wrap: wrap; }
+.footer .top nav a { font-family: "Bebas Neue", sans-serif; font-size: 17px; color: #cfcfcf; text-decoration: none; transition: color .2s; }
+.footer .top nav a:hover { color: var(--accent); }
 /* En pantallas anchas, el menú del pie va centrado respecto a la página (no entre el logo y el botón) */
 @media (min-width: 1001px) {
-  .footer nav { position: absolute; left: 50%; transform: translateX(-50%); }
+  .footer .top nav { position: absolute; left: 50%; transform: translateX(-50%); }
 }
 .to-top { position: relative; width: 64px; height: 64px; border: 0; background: none; cursor: pointer; }
 .to-top svg.spin { position: absolute; inset: 0; animation: spin 12s linear infinite; }
@@ -23,6 +23,11 @@
   border-top: 1px solid #1f1f1f; margin-top: 18px; padding: 12px 0 14px; font-family: "Oswald", sans-serif; font-size: 11px; letter-spacing: 1.5px;
 }
 .footer .bottom b { color: var(--accent); font-weight: 600; }
+/* Enlaces a las páginas de fotos: discretos, con el mismo estilo que el texto inferior */
+.footer .photos { display: flex; gap: 6px 16px; flex-wrap: wrap; min-width: 0; }
+.footer .photos a { color: inherit; text-decoration: none; transition: color .2s; }
+.footer .photos a:hover { color: var(--accent); }
+.footer .photos a:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 
 @media (max-width: 1000px) {
   .footer { padding: 22px 16px 0; }

@@ -1,5 +1,5 @@
-// Pie de página: logo, navegación, botón de volver arriba y créditos
-import { LOGO, FOOTER_NAV } from '../data/site.js';
+// Pie de página: logo, navegación, botón de volver arriba, enlaces a las fotos y créditos
+import { LOGO, FOOTER_NAV, PHOTO_LINKS } from '../data/site.js';
 import { navLinks } from '../components/nav-links.js';
 import { circleText } from '../svg/circle-text.js';
 import { arrowUp } from '../svg/icons.js';
@@ -20,6 +20,9 @@ export const renderFooter = (nav = FOOTER_NAV) => `<footer class="footer">
   </div>
   <div class="bottom">
     <span>© <span id="year">${new Date().getFullYear()}</span> RENZO RAMOS · TODOS LOS DERECHOS RESERVADOS</span>
+    <nav class="photos" aria-label="Fotos de Renzo Ramos">
+      ${navLinks(PHOTO_LINKS, '      ')}
+    </nav>
     <span>HECHO CON MIS <b>MANOS</b> Y MUCHOS <b>CAFÉS</b></span>
   </div>
 </footer>`;
