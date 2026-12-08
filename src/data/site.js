@@ -28,3 +28,11 @@ export const FOOTER_NAV = [
   { href: 'personal.html', label: 'PERSONAL' },
   { href: 'https://docs.portafolio-renzoramos.com/biblioteca/', label: 'BIBLIOTECA' },
 ];
+
+// Pie de página: enlaces rastreables a las páginas de fotos (para que los buscadores no las vean huérfanas)
+export const PHOTO_LINKS = [
+  { href: '/renzo-ramos-ingeniero-de-software.html', label: 'Foto: ingeniero de software' },
+  { href: '/renzo-ramos-ingeniero-inteligencia-artificial-madrid.html', label: 'Foto: ingeniero de IA en Madrid' },
+  { href: '/renzo-ramos-junior-ai-engineer-madrid.html', label: 'Foto: Junior AI Engineer' },
+  { href: '/licencia-imagenes.html', label: 'Licencia de las imágenes' },
+];
