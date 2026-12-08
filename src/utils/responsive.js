@@ -1,6 +1,6 @@
 // Versiones WebP de cada imagen: anchos de 480, 960 y 1600 px (sin agrandar nunca el original).
 // La usan el componente picture() y scripts/images.mjs, que genera los archivos en public/opt/
-export const WIDTHS = [480, 960, 1600];
+const WIDTHS = [480, 960, 1600];
 
 export const widthsFor = w => [...new Set([...WIDTHS.filter(x => x < w), Math.min(w, WIDTHS.at(-1))])];
 
