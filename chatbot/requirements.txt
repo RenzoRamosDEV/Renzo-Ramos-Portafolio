@@ -1,5 +1,0 @@
-langchain-openai
-langchain-core
-fastapi
-uvicorn
-python-dotenv

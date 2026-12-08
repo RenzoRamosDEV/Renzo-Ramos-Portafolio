@@ -202,10 +202,6 @@ Se despliega solo a **GitHub Pages** con [`deploy.yml`](.github/workflows/deploy
 
 Google no usa IndexNow: se entera por el sitemap (enviado en Search Console) y su `<lastmod>`.
 
-## Asistente de IA (`chatbot/`)
-
-El repo conserva el backend del asistente (FastAPI + LangChain + OpenAI) de la versión anterior de la web. Es un servicio aparte y **esta web no lo usa**.
-
 ---
 
 ## Licencia
@@ -213,7 +209,7 @@ El repo conserva el backend del asistente (FastAPI + LangChain + OpenAI) de la v
 El **código** está bajo licencia [MIT](LICENSE): úsalo, modifícalo y distribúyelo libremente manteniendo el aviso de copyright.
 
 > [!IMPORTANT]
-> **Excepción — contenido personal.** Los textos del portfolio, la base de conocimiento del asistente (`chatbot/knowledge/`), el CV, las imágenes, capturas, logotipos y certificados son contenido personal de Renzo Ramos y **no** están cubiertos por la licencia MIT. Si haces un fork para tu propio portfolio, sustituye todo ese contenido por el tuyo.
+> **Excepción — contenido personal.** Los textos del portfolio, el CV, las imágenes, capturas, logotipos y certificados son contenido personal de Renzo Ramos y **no** están cubiertos por la licencia MIT. Si haces un fork para tu propio portfolio, sustituye todo ese contenido por el tuyo.
 
 ---
 
