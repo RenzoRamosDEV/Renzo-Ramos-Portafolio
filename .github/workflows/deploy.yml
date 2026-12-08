@@ -19,7 +19,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # Historial completo: el sitemap usa la fecha del último commit de cada página como <lastmod>
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -30,6 +33,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # El sitemap generado, para avisar a IndexNow después de desplegar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sitemap
+          path: dist/sitemap.xml
+          retention-days: 1
 
   deploy:
     needs: build
@@ -40,3 +49,21 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Avisa a Bing y al resto de buscadores IndexNow de las páginas del sitemap. Solo tras un despliegue correcto;
+  # el script nunca falla (si IndexNow rechaza el envío, solo avisa).
+  indexnow:
+    needs: deploy
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: sitemap
+          path: dist
+      - run: node scripts/indexnow.mjs

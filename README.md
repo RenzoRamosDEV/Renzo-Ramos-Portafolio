@@ -192,8 +192,15 @@ Toda la documentación SEO está en [`seo/`](seo/).
 
 Se despliega solo a **GitHub Pages** con [`deploy.yml`](.github/workflows/deploy.yml) en cada push a `main`:
 
-1. `npm ci` + `npm run build`, que genera las dos páginas (declaradas en `vite.config.ts`).
+1. `npm ci` + `npm run build`, que genera las dos páginas (declaradas en `vite.config.ts`). El checkout usa
+   `fetch-depth: 0` para que cada `<lastmod>` del sitemap sea la fecha del último commit de esa página.
 2. Se publica `dist/` bajo el dominio propio [portafolio-renzoramos.com](https://portafolio-renzoramos.com), configurado en `public/CNAME`.
+3. El job `indexnow` ejecuta `node scripts/indexnow.mjs`, que envía todas las páginas de `sitemap.xml` a
+   [IndexNow](https://www.indexnow.org/) (Bing, Yandex, Seznam…). La clave es pública y se sirve en
+   `public/<clave>.txt`; si se cambia, hay que cambiar también `INDEXNOW_KEY` del script (un test comprueba que
+   coinciden). Si IndexNow rechaza el envío, solo avisa: el despliegue no falla.
+
+Google no usa IndexNow: se entera por el sitemap (enviado en Search Console) y su `<lastmod>`.
 
 ## Asistente de IA (`chatbot/`)
 
