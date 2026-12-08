@@ -1,5 +1,4 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
 import { fileURLToPath } from 'node:url'
 import { prerender } from './vite/prerender.js'
 import { sitemap } from './vite/sitemap.js'
@@ -15,7 +14,7 @@ export default defineConfig({
   // inlineCss: el CSS va dentro del HTML en el build (ver vite/inline-css.js)
   // securityMeta: CSP y Referrer-Policy como <meta> en el build (ver vite/security-meta.js)
   // llms: llms.txt y llms-full.txt para asistentes de IA (ver vite/llms.js)
-  plugins: [react(), prerender(), sitemap(), inlineCss(), securityMeta(), llms()],
+  plugins: [prerender(), sitemap(), inlineCss(), securityMeta(), llms()],
   base: './',
   build: {
     // Dos páginas: la principal y la personal

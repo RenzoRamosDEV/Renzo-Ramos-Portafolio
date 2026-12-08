@@ -36,3 +36,41 @@ test('README.md conserva la excepción de contenido personal', () => {
   assert.match(readme, /\*\*Excepción — contenido personal\.\*\* Los textos del portfolio, el CV,/);
   assert.match(readme, /son contenido personal de Renzo Ramos y \*\*no\*\* están cubiertos por la licencia MIT/);
 });
+
+const RETIRED_PACKAGES = [
+  'react',
+  'react-dom',
+  'framer-motion',
+  'lucide-react',
+  '@types/react',
+  '@types/react-dom',
+  '@vitejs/plugin-react',
+  'tailwindcss',
+  'typescript',
+];
+
+test('package.json no declara dependencias retiradas', () => {
+  const pkg = JSON.parse(read('package.json'));
+  const declared = { ...pkg.dependencies, ...pkg.devDependencies };
+  for (const name of RETIRED_PACKAGES) {
+    assert.equal(name in declared, false, `${name} sigue declarado`);
+  }
+});
+
+test('vite.config.ts no registra el plugin de React', () => {
+  const config = read('vite.config.ts');
+  assert.doesNotMatch(config, /plugin-react/);
+  assert.doesNotMatch(config, /\breact\(\)/);
+});
+
+test('postcss.config.js conserva autoprefixer sin tailwindcss', () => {
+  const config = read('postcss.config.js');
+  assert.doesNotMatch(config, /tailwindcss/);
+  assert.match(config, /autoprefixer/);
+});
+
+for (const file of ['tailwind.config.js', 'tsconfig.app.json', 'tsconfig.node.json']) {
+  test(`${file} no existe`, () => {
+    assert.equal(exists(file), false);
+  });
+}
