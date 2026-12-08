@@ -3,8 +3,9 @@
 // genera la propia web, así que basta con leer sus etiquetas.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DIST = new URL('../dist/', import.meta.url).pathname;
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const SITE = 'https://portafolio-renzoramos.com';
 const KB = 1024, MAX_IMG = 150 * KB, MAX_HERO = 300 * KB;   // peso máximo: normales y principal (fetchpriority="high")
 const TITLE = [50, 60], DESC = [140, 160];                 // longitudes recomendadas (caracteres)

@@ -3,9 +3,10 @@
 import sharp from 'sharp';
 import { readdirSync, statSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { widthsFor, webpPath } from '../src/utils/responsive.js';
 
-const PUBLIC = new URL('../public/', import.meta.url).pathname;
+const PUBLIC = fileURLToPath(new URL('../public/', import.meta.url));
 const SOURCES = ['media', 'img'];
 const SKIP = /\/(icons|og|certificados|cv)\//;
 
