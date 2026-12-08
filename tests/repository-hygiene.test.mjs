@@ -74,3 +74,13 @@ for (const file of ['tailwind.config.js', 'tsconfig.app.json', 'tsconfig.node.js
     assert.equal(exists(file), false);
   });
 }
+
+for (const file of ['c.c', 'java.java', 'lua.lua', 'scala.scala', 'info-renzo-md.md']) {
+  test(`el fichero raíz ${file} no existe`, () => {
+    assert.equal(exists(file), false);
+  });
+}
+
+test('renzo.md se conserva', () => {
+  assert.equal(exists('renzo.md'), true);
+});
