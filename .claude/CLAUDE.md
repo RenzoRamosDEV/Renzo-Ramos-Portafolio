@@ -2,127 +2,85 @@
 
 ## 📋 Descripción General
 
-Portfolio personal de Renzo Ramos. Es un **sitio web de una sola página, scrollable y bilingüe
-(ES/EN)**, con secciones Hero / Proyectos / Experiencia / Stack / Metodologías y animaciones
-(framer-motion). Incluye un **asistente IA flotante** (burbuja abajo a la derecha) que responde
-preguntas sobre Renzo mediante un backend independiente.
+Portfolio personal de Renzo Ramos: sitio estático en español con una página principal (`index.html`) y una página
+personal (`personal.html`), más páginas SEO estáticas en `public/`. Se publica en GitHub Pages bajo
+[portafolio-renzoramos.com](https://portafolio-renzoramos.com).
 
-Dos piezas:
+**Stack**: HTML, CSS y JavaScript vanilla (módulos ES nativos, sin frameworks) + **Vite** para desarrollo y build.
+Canvas 2D (humo, trama de puntos) y SVG con animaciones SMIL (aros, mini mapa, sellos). Fuentes autoalojadas.
 
-- **Frontend** (`src/`) → SPA estática con **React + TypeScript + Vite**, desplegable en GitHub Pages.
-- **Chatbot** (`chatbot/`) → backend **FastAPI + LangChain + OpenAI** que sirve el endpoint `/chat`.
-  Se ejecuta aparte; el frontend lo consume vía `fetch` (por defecto a `http://localhost:8000`).
-
-## 🏗️ Arquitectura del frontend
-
-**Stack**: React 19 + TypeScript + Vite + Tailwind. Sin backend propio en el frontend; todo estático.
+## 🏗️ Arquitectura
 
 ```
-index.html                       → punto de entrada Vite (monta #root)
+index.html        → página principal: <head> SEO y un marcador <div data-mount="…"> por sección → src/main.js
+personal.html     → página personal, misma estructura → src/personal.js
+vite.config.ts    → build de las dos páginas + plugins propios de vite/
+postcss.config.js → autoprefixer
 src/
-├── main.tsx                     → render de <App/>
-├── App.tsx                      → renderiza <PortfolioSite/> a pantalla completa
-├── assets/                      → árbol de imágenes y PDFs (stack/ projects/ certs/ cv/ + IARR.png)
-│
-└── portfolio/                   → EL SITIO
-    ├── PortfolioSite.tsx        → entrada del sitio scrollable; monta secciones + ChatWidget
-    ├── sections/                → hero, projects, experience, stack, methodologies
-    ├── components/
-    │   ├── layout/              → Navbar, Footer
-    │   ├── ui/                  → Chip, PillButton, ScrollIndicator, SectionTitle
-    │   ├── motion/              → WordsPullUp
-    │   └── chat/                → asistente flotante: ChatWidget.tsx (UI) + useChat.ts (estado/fetch)
-    │                              + chatMarkdown.tsx (render markdown) + chat-widget.css
-    ├── shared/                  → ItemDetailCard (componente compartido)
-    ├── data/                    → datos bilingües (ES/EN): projects, experience, stack, etc.
-    ├── i18n/                    → LanguageContext + translations
-    ├── hooks/                   → useInView
-    └── styles/                  → globals.css (incluye Tailwind)
+├── main.js / personal.js → puntos de entrada: importan estilos y llaman a los init…() en orden fijo
+├── pages/        → qué sección va en cada marcador (home-page.js, personal-page.js); lo usa el prerender
+├── sections/     → una por sección: render…() devuelve markup, init…() añade comportamiento
+├── components/   → piezas reutilizables: reciben datos y devuelven markup
+├── data/         → contenido editable (projects, experience, education, certificates, personal, profile, site)
+├── svg/          → generadores de SVG (aros, mini mapa, texto circular, iconos)
+├── canvas/       → animaciones canvas (smoke.js, halftone.js)
+├── utils/        → helpers (DOM, formato, cssVar/tema, movimiento reducido, viewport, menú, anclas)
+└── styles/       → main.css importa base/, animations/, layout/, components/, sections/, pages/
+vite/             → plugins de build
+public/           → estáticos copiados tal cual a dist/ (media, img, fuentes, páginas SEO, robots, CNAME)
+scripts/          → images.mjs (WebP en public/opt/), seo-check.mjs, indexnow.mjs, smoke-textures.mjs (manual)
+tests/            → *.test.mjs ejecutados con node --test
+seo/, docs/       → documentación SEO y del proyecto
 ```
 
-## 🤖 Arquitectura del chatbot
+**Arranque**: el plugin `vite/prerender.js` sustituye cada marcador `data-mount` por el markup de su sección
+(generado en Node con las mismas funciones `render…()`), así el contenido llega ya en el HTML. Después
+`src/main.js` / `src/personal.js` ejecutan los `init…()`. Las funciones `render…()` no pueden usar `document` ni
+`window`; los colores se leen con `cssVar()` (`src/utils/theme.js`). No cambiar el orden de los `init…()`.
 
-Backend independiente en `chatbot/` (Python). Ver `chatbot/server.py`.
+**Plugins de `vite/`**:
 
-```
-chatbot/
-├── server.py        → FastAPI con el endpoint POST /chat. Fino: orquesta los módulos de abajo.
-├── config.py        → variables de entorno y constantes (modelo, límites, CORS)
-├── knowledge.py     → carga los knowledge/*.md y construye el SYSTEM_PROMPT
-├── llm.py           → llamada a OpenAI (ask_llm) y mensajes de error
-├── history.py       → historial por sesión (thread_id) en RAM, acotado a MAX_HISTORY
-├── ratelimit.py     → límite de preguntas por IP (ventana deslizante en RAM)
-├── schemas.py       → modelos Pydantic de petición/respuesta
-├── knowledge/       → base de conocimiento en .md (about, experience, education, certifications,
-│                      skills, methodologies, projects, contact). Se concatenan todos al arrancar.
-├── requirements.txt → dependencias Python (langchain-openai, fastapi, uvicorn, python-dotenv)
-└── .env             → OPENAI_API_KEY, OPENAI_MODEL, SYSTEM_PROMPT (NO se sube a git)
-```
-
-**Flujo de `/chat`**: al arrancar, `server.py` concatena todos los `knowledge/*.md` y los inyecta en
-el `SYSTEM_PROMPT` (que vive en `.env`, con reglas anti-inyección y los datos como contexto). Como ese
-prefijo es fijo, OpenAI lo cachea y abarata las llamadas. En cada petición recibe `{message, thread_id}`,
-añade el mensaje al historial de esa sesión y llama al modelo (`ask_llm`). Mantiene el historial por
-sesión (`thread_id`) en RAM, acotado a `MAX_HISTORY` mensajes. Si el LLM falla (p.ej. cuota agotada),
-devuelve un mensaje amable en 200 con CORS en vez de un 500.
-
-**Límite de peticiones**: cada IP puede hacer como máximo `MAX_QUESTIONS` (6) preguntas por
-`RATE_WINDOW` (6 h), comprobado en `ratelimit.py` (ventana deslizante en RAM). Al superarlo,
-`/chat` responde con un aviso amable sin llamar al LLM. El frontend también lleva un contador en
-`localStorage` (`pf-chat-rate`), pero es solo UX: la barrera real es el backend (no se salta
-borrando caché).
-
-**Frontend ↔ backend**: `useChat.ts` hace `fetch` a `http://localhost:8000/chat`. Todo corre en
-local: arranca el backend con uvicorn (ver Comandos) y el front con `npm run dev`.
-
-## 🎯 Flujo de arranque
-
-1. `main.tsx` monta `<App/>`.
-2. `App.tsx` renderiza `<PortfolioSite/>` a pantalla completa.
-3. `PortfolioSite` provee `LanguageProvider`, monta las secciones scrollables y la burbuja `ChatWidget`.
+| Plugin | Qué hace |
+|---|---|
+| `prerender.js` | Mete el markup de cada sección en el HTML (build y dev). |
+| `structured-data.js` | Genera el JSON-LD de la portada desde `src/data/` (lo inserta el prerender). |
+| `sitemap.js` | Genera `dist/sitemap.xml` con todas las páginas e imágenes. |
+| `llms.js` | Genera `llms.txt` y `llms-full.txt` desde `src/data/`. |
+| `inline-css.js` | En el build, el CSS va inline en un `<style>` de cada HTML. |
+| `security-meta.js` | En el build, añade CSP y Referrer-Policy como `<meta>`. |
+| `text.js` | Helpers de texto compartidos por los plugins. |
 
 ## 🔧 Cómo añadir / editar
 
-| Quiero…                              | Toco…                                                             |
-| ------------------------------------ | ----------------------------------------------------------------- |
-| Editar textos del sitio / traducciones | `src/portfolio/data/*` (bilingüe) y `src/portfolio/i18n/translations.ts` |
-| Añadir un proyecto                   | `src/portfolio/data/projects.ts` (imágenes en `src/assets/projects/`) |
-| Añadir tecnología al stack           | `src/portfolio/data/stack.ts` (icono PNG en `src/assets/stack/`)  |
-| Editar experiencia / formación       | `src/portfolio/data/experience.ts`, `education.ts`                |
-| Añadir certificado                   | `src/portfolio/data/certificates.ts` (preview/PDF en `src/assets/certs/`) |
-| Editar una sección visual            | `src/portfolio/sections/*`                                        |
-| Editar el asistente IA (UI)          | `src/portfolio/components/chat/ChatWidget.tsx` + `useChat.ts` + `chat-widget.css` |
-| Editar lo que SABE el asistente      | `chatbot/knowledge/*.md` (crear un nuevo `.md` lo añade al conocimiento) |
-| Editar la lógica del asistente       | `chatbot/server.py`                                               |
+| Quiero…                         | Toco…                                                                 |
+| ------------------------------- | --------------------------------------------------------------------- |
+| Editar textos / contenido       | `src/data/*.js`                                                       |
+| Añadir un proyecto              | `src/data/projects.js` (imágenes en `public/img/`)                    |
+| Editar experiencia / formación  | `src/data/experience.js`, `src/data/education.js`                     |
+| Añadir certificado              | `src/data/certificates.js` (PDF en `public/media/`)                   |
+| Enlaces, logo, navegación       | `src/data/site.js`                                                    |
+| Editar una sección              | `src/sections/*.js` + su CSS en `src/styles/sections/`                |
+| Colores                         | `src/styles/base/variables.css`                                       |
+| Añadir una página al sitemap    | `vite/sitemap.js`                                                     |
 
-## 💾 Estado persistente (localStorage)
-
-- `pf-lang`: `'es' | 'en'` (idioma del sitio)
-- `pf-chat-thread`: id de conversación del asistente (continuidad con el backend)
-- `pf-chat-msgs`: mensajes visibles del chat (persisten al recargar)
+Las clases, ids y atributos existentes no se renombran (el CSS y el JS dependen de ellos). Ficheros nuevos en kebab-case.
 
 ## 🚀 Comandos
 
 ```bash
-# Frontend
-npm install      # instalar dependencias
-npm run dev      # servidor de desarrollo (Vite, http://localhost:5173)
-npm run build    # build de producción a dist/ (tsc -b && vite build)
-npm run preview  # previsualizar el build
-
-# Chatbot (desde chatbot/)
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # instalar (una vez)
-.venv/bin/uvicorn server:app --port 8000                            # arrancar el backend
+npm install
+npm run dev        # servidor de desarrollo (Vite, http://localhost:5173); antes ejecuta images
+npm run build      # build a dist/; antes ejecuta images y después seo:check
+npm run preview    # sirve dist/
+npm run images     # genera las versiones WebP en public/opt/ (no versionadas)
+npm run seo:check  # comprueba el SEO de dist/ (falla el build si algo no cumple)
+npm test           # tests con node --test "tests/**/*.test.mjs"
 ```
 
-## 🚢 Ejecución (local)
+## 🚢 Despliegue
 
-Todo corre en local, sin despliegue a producción:
-
-1. Backend: desde `chatbot/`, `.venv/bin/uvicorn server:app --port 8000`.
-2. Frontend: `npm run dev` (Vite en http://localhost:5173).
-
-El frontend apunta fijo a `http://localhost:8000/chat` (ver `useChat.ts`).
+GitHub Actions (`.github/workflows/deploy.yml`) en cada push a `main`: `npm ci` + `npm run build`, publica `dist/` en
+GitHub Pages (dominio en `public/CNAME`) y después ejecuta `node scripts/indexnow.mjs` para notificar a IndexNow.
 
 ## 👤 Autor
 

@@ -17,7 +17,7 @@ for (const file of ['README.md', 'LICENSE', '.gitignore']) {
   });
 }
 
-test('.claude/CLAUDE.md no menciona el chatbot', { todo: true }, () => {
+test('.claude/CLAUDE.md no menciona el chatbot', () => {
   assert.doesNotMatch(read('.claude/CLAUDE.md'), CHATBOT_PATTERN);
 });
 
@@ -83,4 +83,17 @@ for (const file of ['c.c', 'java.java', 'lua.lua', 'scala.scala', 'info-renzo-md
 
 test('renzo.md se conserva', () => {
   assert.equal(exists('renzo.md'), true);
+});
+
+test('.claude/CLAUDE.md no menciona tecnologías retiradas', () => {
+  assert.doesNotMatch(read('.claude/CLAUDE.md'), /react|tailwind|typescript|chatbot/i);
+});
+
+test('.claude/CLAUDE.md documenta cada script de package.json', () => {
+  const guide = read('.claude/CLAUDE.md');
+  const { scripts } = JSON.parse(read('package.json'));
+  for (const script of ['dev', 'build', 'preview', 'test', 'images', 'seo:check']) {
+    assert.ok(Object.hasOwn(scripts, script), `${script} no existe en package.json`);
+    assert.match(guide, new RegExp(`npm (run )?${script}(?![\\w:-])`), `falta npm run ${script}`);
+  }
 });
